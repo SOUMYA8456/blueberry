@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blueberrys Cafe — Patia, Bhubaneswar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-navy: #181A30;
+    --berry-deep: #2A2149;
+    --berry-purple: #4B3E72;
+    --lantern-gold: #E3A857;
+    --lantern-soft: #F0C888;
+    --cream: #F3ECDD;
+    --cream-dim: #C9C0AE;
+    --rose-ember: #C1666B;
+    --line: rgba(243,236,221,0.14);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--ink-navy);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--lantern-gold);
+  }
+
+  a{ color:inherit; }
+
+  /* ---------- Fairy-light signature element ---------- */
+  .lights{
+    position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1;
+  }
+  .lights span{
+    position:absolute;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--lantern-soft);
+    box-shadow:0 0 8px 3px rgba(227,168,87,0.55);
+    animation:twinkle 3.2s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.25; transform:scale(0.85); }
+    50%{ opacity:1; transform:scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .lights span{ animation:none; opacity:0.6; }
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(24,26,48,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-size:1.25rem; font-weight:600; }
+  .brand .dot{ width:9px; height:9px; border-radius:50%; background:var(--rose-ember); box-shadow:0 0 10px 3px rgba(193,102,107,0.6); }
+  nav ul{ list-style:none; display:flex; gap:28px; }
+  nav a{ font-size:0.85rem; text-decoration:none; color:var(--cream-dim); transition:color 0.25s; }
+  nav a:hover{ color:var(--lantern-gold); }
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem; letter-spacing:0.08em;
+    border:1px solid var(--lantern-gold); color:var(--lantern-gold);
+    padding:8px 16px; border-radius:2px; text-decoration:none;
+    transition:background 0.25s, color 0.25s;
+  }
+  .nav-cta:hover{ background:var(--lantern-gold); color:var(--ink-navy); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex; align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(20,18,40,0.35) 0%, rgba(20,18,40,0.55) 45%, rgba(20,18,40,0.97) 100%),
+      url('https://lh3.googleusercontent.com/place-photos/AG9NLjAJe3n-mGZY8TrgNTxkZoP5EchfHI6td2irt_e0bOqDRwIIdFhCo1hmLIkFDshbSoswRtddxeTbKeHfWA9tVbtkfyR3FPkhaKw0ucCXgso1_Y1d5tt0E9Gj8MYeOeN3FQ6udW1QPK7B28mGag=s4800-w800-h600');
+    background-size:cover; background-position:center;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    max-width:1180px; margin:0 auto; padding:0 28px 64px;
+    width:100%;
+  }
+  .hero h1{
+    font-size:clamp(3rem, 8vw, 6rem);
+    line-height:0.95;
+    color:var(--cream);
+  }
+  .hero h1 em{ font-style:italic; color:var(--lantern-gold); }
+  .hero p.tagline{
+    max-width:480px; margin-top:18px; color:var(--cream-dim); font-size:1.05rem;
+  }
+  .hero-stats{
+    display:flex; flex-wrap:wrap; gap:32px; margin-top:40px;
+  }
+  .stat-label{ font-family:'JetBrains Mono', monospace; font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--cream-dim); }
+  .stat-value{ font-family:'Fraunces', serif; font-size:1.6rem; color:var(--lantern-gold); margin-top:4px; }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:96px 28px; position:relative; }
+  .section-inner{ max-width:1180px; margin:0 auto; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(2rem, 4vw, 2.8rem); margin-top:10px; }
+
+  .divider{
+    max-width:1180px; margin:0 auto; height:1px;
+    background:linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+  }
+
+  /* ---------- About / Vibe ---------- */
+  .vibe{ background:var(--berry-deep); }
+  .vibe-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+  }
+  .vibe-text p{ color:var(--cream-dim); margin-top:18px; max-width:46ch; }
+  .vibe-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem; letter-spacing:0.05em;
+    border:1px solid var(--line); color:var(--cream-dim);
+    padding:7px 13px; border-radius:20px;
+  }
+  .vibe-collage{ position:relative; height:440px; }
+  .vibe-collage img{
+    position:absolute; object-fit:cover; border-radius:4px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.45);
+  }
+  .vc-1{ width:62%; height:70%; top:0; left:0; z-index:2; }
+  .vc-2{ width:52%; height:52%; bottom:0; right:0; z-index:3; border:5px solid var(--ink-navy); }
+
+  /* ---------- Menu ---------- */
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:0;
+    border-top:1px solid var(--line);
+  }
+  .menu-item{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:22px 0; border-bottom:1px solid var(--line);
+  }
+  .menu-item:nth-child(odd){ padding-right:40px; border-right:1px solid var(--line); }
+  .menu-item:nth-child(even){ padding-left:40px; }
+  .menu-name{ font-family:'Fraunces', serif; font-size:1.15rem; }
+  .menu-name .badge{
+    font-family:'JetBrains Mono', monospace; font-size:0.6rem; color:var(--lantern-gold);
+    letter-spacing:0.1em; display:block; margin-top:3px;
+  }
+  .menu-note{
+    margin-top:36px; color:var(--cream-dim); font-size:0.9rem; font-style:italic;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery{ background:var(--berry-deep); }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:180px;
+    gap:14px;
+  }
+  .gallery-grid img{
+    width:100%; height:100%; object-fit:cover; border-radius:4px;
+    filter:saturate(1.05) contrast(1.03);
+    transition:transform 0.5s ease, filter 0.5s ease;
+  }
+  .gallery-grid a{ overflow:hidden; border-radius:4px; display:block; }
+  .gallery-grid a:hover img{ transform:scale(1.06); filter:saturate(1.2) contrast(1.05); }
+  .g-1{ grid-column:span 2; grid-row:span 2; }
+  .g-2{ grid-column:span 2; grid-row:span 1; }
+  .g-3{ grid-column:span 1; grid-row:span 1; }
+  .g-4{ grid-column:span 1; grid-row:span 1; }
+  .g-5{ grid-column:span 2; grid-row:span 1; }
+
+  /* ---------- Reviews ---------- */
+  .reviews-top{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px;
+    margin-bottom:56px;
+  }
+  .rating-box{ display:flex; align-items:center; gap:18px; }
+  .rating-num{ font-family:'Fraunces', serif; font-size:3.4rem; color:var(--lantern-gold); }
+  .stars{ color:var(--lantern-gold); letter-spacing:2px; font-size:1.1rem; }
+  .rating-sub{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--cream-dim); margin-top:4px; }
+
+  .review-cards{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+  .review-card{
+    background:var(--berry-purple);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:28px;
+    position:relative;
+  }
+  .review-card::before{
+    content:'"';
+    position:absolute; top:10px; right:20px;
+    font-family:'Fraunces', serif; font-size:3.5rem; color:rgba(227,168,87,0.25);
+    line-height:1;
+  }
+  .review-stars{ color:var(--lantern-gold); font-size:0.85rem; letter-spacing:2px; }
+  .review-text{ margin-top:14px; color:var(--cream); font-size:0.95rem; }
+  .review-meta{ margin-top:20px; display:flex; justify-content:space-between; align-items:center; }
+  .review-name{ font-weight:500; font-size:0.9rem; }
+  .review-when{ font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:var(--cream-dim); }
+
+  .review-owner{
+    margin-top:20px; padding:14px 18px; background:rgba(24,26,48,0.4);
+    border-left:2px solid var(--lantern-gold); border-radius:3px;
+    font-size:0.82rem; color:var(--cream-dim); font-style:italic;
+  }
+
+  /* ---------- Visit / Footer ---------- */
+  .visit{
+    background:linear-gradient(180deg, var(--ink-navy), #0f1024);
+  }
+  .visit-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px;
+  }
+  .visit-list{ list-style:none; margin-top:22px; }
+  .visit-list li{
+    display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+  }
+  .visit-list li span:first-child{ color:var(--cream-dim); font-family:'JetBrains Mono', monospace; font-size:0.75rem; letter-spacing:0.05em; text-transform:uppercase; }
+  .badges{ display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+  .badge-pill{
+    font-family:'JetBrains Mono', monospace; font-size:0.68rem; padding:6px 12px;
+    border:1px solid var(--rose-ember); color:var(--rose-ember); border-radius:20px;
+  }
+  .cta-block{ display:flex; flex-direction:column; justify-content:center; }
+  .cta-btn{
+    display:inline-block; margin-top:28px; align-self:flex-start;
+    background:var(--lantern-gold); color:var(--ink-navy);
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem; letter-spacing:0.08em;
+    padding:16px 30px; border-radius:2px; text-decoration:none; font-weight:500;
+    transition:transform 0.25s, box-shadow 0.25s;
+  }
+  .cta-btn:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(227,168,87,0.3); }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px; text-align:center;
+    font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--cream-dim);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .vibe-grid, .visit-grid{ grid-template-columns:1fr; }
+    .menu-grid{ grid-template-columns:1fr; }
+    .menu-item:nth-child(odd){ padding-right:0; border-right:none; }
+    .menu-item:nth-child(even){ padding-left:0; }
+    .gallery-grid{ grid-template-columns:repeat(2, 1fr); grid-auto-rows:150px; }
+    .g-1,.g-2,.g-5{ grid-column:span 2; }
+    .review-cards{ grid-template-columns:1fr; }
+    nav ul{ display:none; }
+    .vibe-collage{ height:320px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand"><span class="dot"></span> Blueberrys Cafe</div>
+    <nav>
+      <ul>
+        <li><a href="#vibe">The Vibe</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#visit">Reserve a table</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="lights" id="lights"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Patia · Bhubaneswar</p>
+    <h1>Cozy corners, <em>warm</em> light,<br>a little live music.</h1>
+    <p class="tagline">Old-school interiors, soft lantern glow and a menu built for lingering — Blueberrys Cafe on Infocity Avenue.</p>
+    <div class="hero-stats">
+      <div><div class="stat-label">Rating</div><div class="stat-value">4.6 / 5</div></div>
+      <div><div class="stat-label">Reviews</div><div class="stat-value">6,677</div></div>
+      <div><div class="stat-label">For two</div><div class="stat-value">₹200–400</div></div>
+      <div><div class="stat-label">Today</div><div class="stat-value">8:30a – 10:45p</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="vibe" id="vibe">
+  <div class="section-inner vibe-grid">
+    <div class="vibe-text">
+      <p class="eyebrow">The Vibe</p>
+      <h2>Built for slow evenings.</h2>
+      <p>Regulars keep coming back for the same reason: it doesn't feel like a chain. Think low amber lighting, an old-school living-room layout, board games on request, and a small stage that turns on for live music through the week.</p>
+      <p>It's also become the go-to spot in Patia for birthday tables — staff will set up decorations if you give them a heads-up when booking.</p>
+      <div class="vibe-tags">
+        <span class="tag">live music · 412 mentions</span>
+        <span class="tag">birthday celebrations · 199 mentions</span>
+        <span class="tag">ambience · 1,288 mentions</span>
+        <span class="tag">LGBTQ+ friendly</span>
+      </div>
+    </div>
+    <div class="vibe-collage">
+      <img class="vc-1" src="https://lh3.googleusercontent.com/place-photos/AG9NLjD5S_mOphqDuqO2tHyTN4pEX0EgdkYIIeT9Z-vR7XaY6A1RcAw5hposW147phq_zfKwlrBgbbxqzDJQc-ndpOAHsRYqeo8GcuvheJKyrfBtourysO1OPuaFgfypOIFp7wSVwMrOBdiNnbunysGpMfVp=s4800-w800-h600" alt="Cozy seating area at Blueberrys Cafe">
+      <img class="vc-2" src="https://lh3.googleusercontent.com/place-photos/AG9NLjCoEkV14dwFSNtganA_ByNCGssrv6uIVtY_NaXF2uYS1b2559jEgAI4t2HQ-AAhai6G73mwCQFoulfjfnZwHvkaVjPgBnI_ylcmyp1NKixtnpvDMYlBHsS5MTcg1av6VRcKbaBLizmimrxlGGiqpdLT8A=s4800-w800-h600" alt="Table setting at Blueberrys Cafe">
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="menu">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">On the Table</p>
+      <h2>A few things worth ordering.</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="menu-name">Sizzling Brownie<span class="badge">Popular</span></div></div>
+      <div class="menu-item"><div class="menu-name">Chicken Signature Pizza (6")<span class="badge">Popular</span></div></div>
+      <div class="menu-item"><div class="menu-name">French Fries<span class="badge">Popular</span></div></div>
+      <div class="menu-item"><div class="menu-name">Original Desi Grill Sandwich</div></div>
+      <div class="menu-item"><div class="menu-name">White Sauce Pasta</div></div>
+      <div class="menu-item"><div class="menu-name">Blue Mojito</div></div>
+      <div class="menu-item"><div class="menu-name">Hazelnut Cappuccino</div></div>
+      <div class="menu-item"><div class="menu-name">Brownie Freak Shake</div></div>
+    </div>
+    <p class="menu-note">Reviewers most often call out the chicken kurkure, paneer wrap and lasagna — ask your server if they're on the day's specials board.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="gallery" id="gallery">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Through the Lens</p>
+      <h2>Straight from Google — visitor photos.</h2>
+    </div>
+    <div class="gallery-grid">
+      <a class="g-1" href="https://lh3.googleusercontent.com/place-photos/AG9NLjAJe3n-mGZY8TrgNTxkZoP5EchfHI6td2irt_e0bOqDRwIIdFhCo1hmLIkFDshbSoswRtddxeTbKeHfWA9tVbtkfyR3FPkhaKw0ucCXgso1_Y1d5tt0E9Gj8MYeOeN3FQ6udW1QPK7B28mGag=s4800-w800-h600" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/place-photos/AG9NLjAJe3n-mGZY8TrgNTxkZoP5EchfHI6td2irt_e0bOqDRwIIdFhCo1hmLIkFDshbSoswRtddxeTbKeHfWA9tVbtkfyR3FPkhaKw0ucCXgso1_Y1d5tt0E9Gj8MYeOeN3FQ6udW1QPK7B28mGag=s4800-w800-h600" alt="Blueberrys Cafe interior">
+      </a>
+      <a class="g-2" href="https://lh3.googleusercontent.com/place-photos/AG9NLjD9PtX27Y3gYG-HdkysvsJfVs2CFt-1sNmiihksXWOBLYzUO8ty49YLOf2Au2mkaVP1yGP-QUbxlS4iuBvyz_J5ElL5brNQaHNM1AtT3BMKKdtVLx2ol9AHR1B5qXkR4tkJw3_atKfrKapLFn7x0AqM=s4800-w800-h600" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/place-photos/AG9NLjD9PtX27Y3gYG-HdkysvsJfVs2CFt-1sNmiihksXWOBLYzUO8ty49YLOf2Au2mkaVP1yGP-QUbxlS4iuBvyz_J5ElL5brNQaHNM1AtT3BMKKdtVLx2ol9AHR1B5qXkR4tkJw3_atKfrKapLFn7x0AqM=s4800-w800-h600" alt="Blueberrys Cafe seating">
+      </a>
+      <a class="g-3" href="https://lh3.googleusercontent.com/place-photos/AG9NLjD5S_mOphqDuqO2tHyTN4pEX0EgdkYIIeT9Z-vR7XaY6A1RcAw5hposW147phq_zfKwlrBgbbxqzDJQc-ndpOAHsRYqeo8GcuvheJKyrfBtourysO1OPuaFgfypOIFp7wSVwMrOBdiNnbunysGpMfVp=s4800-w800-h600" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/place-photos/AG9NLjD5S_mOphqDuqO2tHyTN4pEX0EgdkYIIeT9Z-vR7XaY6A1RcAw5hposW147phq_zfKwlrBgbbxqzDJQc-ndpOAHsRYqeo8GcuvheJKyrfBtourysO1OPuaFgfypOIFp7wSVwMrOBdiNnbunysGpMfVp=s4800-w800-h600" alt="Blueberrys Cafe visitor photo by Bighnaraj Nayak">
+      </a>
+      <a class="g-4" href="https://lh3.googleusercontent.com/place-photos/AG9NLjCoEkV14dwFSNtganA_ByNCGssrv6uIVtY_NaXF2uYS1b2559jEgAI4t2HQ-AAhai6G73mwCQFoulfjfnZwHvkaVjPgBnI_ylcmyp1NKixtnpvDMYlBHsS5MTcg1av6VRcKbaBLizmimrxlGGiqpdLT8A=s4800-w800-h600" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/place-photos/AG9NLjCoEkV14dwFSNtganA_ByNCGssrv6uIVtY_NaXF2uYS1b2559jEgAI4t2HQ-AAhai6G73mwCQFoulfjfnZwHvkaVjPgBnI_ylcmyp1NKixtnpvDMYlBHsS5MTcg1av6VRcKbaBLizmimrxlGGiqpdLT8A=s4800-w800-h600" alt="Blueberrys Cafe visitor photo by Ritika Mahapatra">
+      </a>
+      <a class="g-5" href="https://lh3.googleusercontent.com/place-photos/AG9NLjBec-1hrRsPLkPCqK7KdWTBnUjKtPfSFXB1GMh105CPeUJ4oe3t4uVUckoOtMmy5btZ1EsnjDPoCB3Ryao8LoYYpHhc-9N6JG1KUBmRB9DPu9AmOUOqoZCdLYqmtSkCysNCtPCCPDbs8HQmUaD_oVWIHQ=s4800-w800-h600" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/place-photos/AG9NLjBec-1hrRsPLkPCqK7KdWTBnUjKtPfSFXB1GMh105CPeUJ4oe3t4uVUckoOtMmy5btZ1EsnjDPoCB3Ryao8LoYYpHhc-9N6JG1KUBmRB9DPu9AmOUOqoZCdLYqmtSkCysNCtPCCPDbs8HQmUaD_oVWIHQ=s4800-w800-h600" alt="Blueberrys Cafe visitor photo by Ayushi Sasmal">
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="reviews">
+  <div class="section-inner">
+    <div class="reviews-top">
+      <div>
+        <p class="eyebrow">What People Are Saying</p>
+        <h2 style="margin-top:10px;">Reviews from Google Maps</h2>
+      </div>
+      <div class="rating-box">
+        <div class="rating-num">4.6</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="rating-sub">6,677 ratings</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-cards">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Walked in on a rainy evening and was won over instantly — old-school decor, low warm lighting, the kind of place that makes you want to stay a while.</p>
+        <div class="review-meta">
+          <span class="review-name">Partha Sarathi Swain</span>
+          <span class="review-when">2 months ago</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Chicken kurkure was a highlight, atmosphere was lovely, and Ranu at the front made the whole visit feel personal.</p>
+        <div class="review-meta">
+          <span class="review-name">Misti Pradhan</span>
+          <span class="review-when">1 month ago</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Booked for a birthday — food was excellent and the decoration setup was genuinely top-notch. Staff, especially Ranu, were warm throughout.</p>
+        <div class="review-meta">
+          <span class="review-name">Monalisa Acharya</span>
+          <span class="review-when">8 months ago</span>
+        </div>
+        <div class="review-owner">Owner replied: thrilled you had a five-star visit — see you again soon in Bhubaneswar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="visit" id="visit">
+  <div class="section-inner visit-grid">
+    <div>
+      <p class="eyebrow">Visit</p>
+      <h2 style="margin-top:10px;">Find your table.</h2>
+      <ul class="visit-list">
+        <li><span>Address</span><span>No.22, Infocity Ave, KIIT Cite No.1, Patia, Bhubaneswar 751024</span></li>
+        <li><span>Phone</span><span>076840 52423</span></li>
+        <li><span>Hours</span><span>8:30 AM – 10:45 PM, daily</span></li>
+        <li><span>Price</span><span>₹200–400 per person</span></li>
+        <li><span>Options</span><span>Dine-in · Drive-through · Delivery</span></li>
+      </ul>
+      <div class="badges">
+        <span class="badge-pill">LGBTQ+ friendly</span>
+        <span class="badge-pill">Live music</span>
+        <span class="badge-pill">Board games</span>
+      </div>
+    </div>
+    <div class="cta-block">
+      <p style="color:var(--cream-dim); max-width:38ch;">This is a demo concept site built around Blueberrys Cafe's real details and photos — not the cafe's official page.</p>
+      <a class="cta-btn" href="tel:07684052423">Call to reserve →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  DEMO SITE — built from publicly listed cafe details · not an official Blueberrys Cafe page
+</footer>
+
+<script>
+  // Signature ambient fairy-light layer in the hero
+  const lightsContainer = document.getElementById('lights');
+  const count = 26;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = 15 + Math.random() * 70 + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.opacity = 0.3 + Math.random() * 0.4;
+    lightsContainer.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
