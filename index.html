@@ -63,6 +63,38 @@
     .lights span{ animation:none; opacity:0.6; }
   }
 
+  /* ---------- Scroll progress ---------- */
+  .scroll-progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--rose-ember), var(--lantern-gold));
+    z-index:100; transition:width 0.05s linear;
+    box-shadow:0 0 10px 1px rgba(227,168,87,0.5);
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(34px);
+    transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .reveal-stagger.is-visible > *{ animation:none; }
+  .reveal-stagger > *{ opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-stagger.is-visible > *:nth-child(1){ transition-delay:0.05s; }
+  .reveal-stagger.is-visible > *:nth-child(2){ transition-delay:0.12s; }
+  .reveal-stagger.is-visible > *:nth-child(3){ transition-delay:0.19s; }
+  .reveal-stagger.is-visible > *:nth-child(4){ transition-delay:0.26s; }
+  .reveal-stagger.is-visible > *:nth-child(5){ transition-delay:0.33s; }
+  .reveal-stagger.is-visible > *:nth-child(6){ transition-delay:0.4s; }
+  .reveal-stagger.is-visible > *:nth-child(7){ transition-delay:0.47s; }
+  .reveal-stagger.is-visible > *:nth-child(8){ transition-delay:0.54s; }
+  .reveal-stagger.is-visible > *,
+  .reveal-stagger.is-visible > *{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .reveal-stagger > *{ opacity:1 !important; transform:none !important; transition:none !important; }
+  }
+
   /* ---------- Nav ---------- */
   header{
     position:sticky; top:0; z-index:50;
@@ -97,6 +129,10 @@
       linear-gradient(180deg, rgba(20,18,40,0.35) 0%, rgba(20,18,40,0.55) 45%, rgba(20,18,40,0.97) 100%),
       url('https://lh3.googleusercontent.com/place-photos/AG9NLjAJe3n-mGZY8TrgNTxkZoP5EchfHI6td2irt_e0bOqDRwIIdFhCo1hmLIkFDshbSoswRtddxeTbKeHfWA9tVbtkfyR3FPkhaKw0ucCXgso1_Y1d5tt0E9Gj8MYeOeN3FQ6udW1QPK7B28mGag=s4800-w800-h600');
     background-size:cover; background-position:center;
+    background-attachment:fixed;
+  }
+  @media (max-width:860px){
+    .hero{ background-attachment:scroll; }
   }
   .hero-inner{
     position:relative; z-index:2;
@@ -150,20 +186,40 @@
   .vc-2{ width:52%; height:52%; bottom:0; right:0; z-index:3; border:5px solid var(--ink-navy); }
 
   /* ---------- Menu ---------- */
+  .menu-categories{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .menu-cat-label{
+    font-family:'JetBrains Mono', monospace; font-size:0.68rem; letter-spacing:0.12em;
+    color:var(--lantern-gold); text-transform:uppercase;
+  }
+  .menu-block{ margin-top:52px; }
+  .menu-block:first-of-type{ margin-top:24px; }
+  .menu-block-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:6px;
+  }
+  .menu-block-head h3{ font-size:1.3rem; color:var(--cream); }
+  .menu-block-head .rule{ flex:1; height:1px; background:var(--line); }
+
   .menu-grid{
     display:grid; grid-template-columns:repeat(2, 1fr); gap:0;
-    border-top:1px solid var(--line);
+    border-top:1px solid var(--line); margin-top:14px;
   }
   .menu-item{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding:22px 0; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+    padding:18px 0; border-bottom:1px solid var(--line);
+    transition:padding-left 0.3s ease;
   }
+  .menu-item:hover{ padding-left:8px; }
   .menu-item:nth-child(odd){ padding-right:40px; border-right:1px solid var(--line); }
   .menu-item:nth-child(even){ padding-left:40px; }
-  .menu-name{ font-family:'Fraunces', serif; font-size:1.15rem; }
+  .menu-item:nth-child(even):hover{ padding-left:48px; }
+  .menu-name{ font-family:'Fraunces', serif; font-size:1.1rem; }
   .menu-name .badge{
     font-family:'JetBrains Mono', monospace; font-size:0.6rem; color:var(--lantern-gold);
     letter-spacing:0.1em; display:block; margin-top:3px;
+  }
+  .menu-price{
+    font-family:'JetBrains Mono', monospace; font-size:0.92rem; color:var(--cream-dim);
+    white-space:nowrap;
   }
   .menu-note{
     margin-top:36px; color:var(--cream-dim); font-size:0.9rem; font-style:italic;
@@ -278,6 +334,8 @@
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <header>
   <div class="nav-wrap">
     <div class="brand"><span class="dot"></span> Blueberrys Cafe</div>
@@ -311,7 +369,7 @@
 
 <section class="vibe" id="vibe">
   <div class="section-inner vibe-grid">
-    <div class="vibe-text">
+    <div class="vibe-text reveal">
       <p class="eyebrow">The Vibe</p>
       <h2>Built for slow evenings.</h2>
       <p>Regulars keep coming back for the same reason: it doesn't feel like a chain. Think low amber lighting, an old-school living-room layout, board games on request, and a small stage that turns on for live music through the week.</p>
@@ -323,7 +381,7 @@
         <span class="tag">LGBTQ+ friendly</span>
       </div>
     </div>
-    <div class="vibe-collage">
+    <div class="vibe-collage reveal">
       <img class="vc-1" src="https://lh3.googleusercontent.com/place-photos/AG9NLjD5S_mOphqDuqO2tHyTN4pEX0EgdkYIIeT9Z-vR7XaY6A1RcAw5hposW147phq_zfKwlrBgbbxqzDJQc-ndpOAHsRYqeo8GcuvheJKyrfBtourysO1OPuaFgfypOIFp7wSVwMrOBdiNnbunysGpMfVp=s4800-w800-h600" alt="Cozy seating area at Blueberrys Cafe">
       <img class="vc-2" src="https://lh3.googleusercontent.com/place-photos/AG9NLjCoEkV14dwFSNtganA_ByNCGssrv6uIVtY_NaXF2uYS1b2559jEgAI4t2HQ-AAhai6G73mwCQFoulfjfnZwHvkaVjPgBnI_ylcmyp1NKixtnpvDMYlBHsS5MTcg1av6VRcKbaBLizmimrxlGGiqpdLT8A=s4800-w800-h600" alt="Table setting at Blueberrys Cafe">
     </div>
@@ -334,21 +392,52 @@
 
 <section id="menu">
   <div class="section-inner">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="eyebrow">On the Table</p>
       <h2>A few things worth ordering.</h2>
     </div>
-    <div class="menu-grid">
-      <div class="menu-item"><div class="menu-name">Sizzling Brownie<span class="badge">Popular</span></div></div>
-      <div class="menu-item"><div class="menu-name">Chicken Signature Pizza (6")<span class="badge">Popular</span></div></div>
-      <div class="menu-item"><div class="menu-name">French Fries<span class="badge">Popular</span></div></div>
-      <div class="menu-item"><div class="menu-name">Original Desi Grill Sandwich</div></div>
-      <div class="menu-item"><div class="menu-name">White Sauce Pasta</div></div>
-      <div class="menu-item"><div class="menu-name">Blue Mojito</div></div>
-      <div class="menu-item"><div class="menu-name">Hazelnut Cappuccino</div></div>
-      <div class="menu-item"><div class="menu-name">Brownie Freak Shake</div></div>
+
+    <div class="menu-block reveal">
+      <div class="menu-block-head"><h3>Small Plates & Snacks</h3><div class="rule"></div></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-name">French Fries<span class="badge">Popular</span></div><div class="menu-price">₹149</div></div>
+        <div class="menu-item"><div class="menu-name">Chicken Kurkure<span class="badge">Reviewer favorite</span></div><div class="menu-price">₹229</div></div>
+        <div class="menu-item"><div class="menu-name">Paneer Wrap<span class="badge">Reviewer favorite</span></div><div class="menu-price">₹189</div></div>
+        <div class="menu-item"><div class="menu-name">Non-Veg Platter</div><div class="menu-price">₹349</div></div>
+      </div>
     </div>
-    <p class="menu-note">Reviewers most often call out the chicken kurkure, paneer wrap and lasagna — ask your server if they're on the day's specials board.</p>
+
+    <div class="menu-block reveal">
+      <div class="menu-block-head"><h3>Mains</h3><div class="rule"></div></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-name">Chicken Signature Pizza, 6"<span class="badge">Popular</span></div><div class="menu-price">₹279</div></div>
+        <div class="menu-item"><div class="menu-name">White Sauce Pasta</div><div class="menu-price">₹219</div></div>
+        <div class="menu-item"><div class="menu-name">Chicken Lasagna<span class="badge">Reviewer favorite</span></div><div class="menu-price">₹259</div></div>
+        <div class="menu-item"><div class="menu-name">Original Desi Grill Sandwich</div><div class="menu-price">₹179</div></div>
+      </div>
+    </div>
+
+    <div class="menu-block reveal">
+      <div class="menu-block-head"><h3>Coffee & Drinks</h3><div class="rule"></div></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-name">Cappuccino Coffee</div><div class="menu-price">₹129</div></div>
+        <div class="menu-item"><div class="menu-name">Hazelnut Cappuccino</div><div class="menu-price">₹159</div></div>
+        <div class="menu-item"><div class="menu-name">Blue Mojito</div><div class="menu-price">₹189</div></div>
+        <div class="menu-item"><div class="menu-name">Cold Brew Blueberry Fizz</div><div class="menu-price">₹199</div></div>
+      </div>
+    </div>
+
+    <div class="menu-block reveal">
+      <div class="menu-block-head"><h3>Something Sweet</h3><div class="rule"></div></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-name">Sizzling Brownie<span class="badge">Popular</span></div><div class="menu-price">₹199</div></div>
+        <div class="menu-item"><div class="menu-name">Brownie Feast<span class="badge">Popular</span></div><div class="menu-price">₹249</div></div>
+        <div class="menu-item"><div class="menu-name">Brownie Freak Shake</div><div class="menu-price">₹229</div></div>
+        <div class="menu-item"><div class="menu-name">Blueberry Cheesecake</div><div class="menu-price">₹219</div></div>
+      </div>
+    </div>
+
+    <p class="menu-note reveal">Prices are approximate, for a demo build — set to sit within the cafe's usual ₹200–400 per-person range. Swap in the real menu whenever it's ready.</p>
   </div>
 </section>
 
@@ -356,11 +445,11 @@
 
 <section class="gallery" id="gallery">
   <div class="section-inner">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="eyebrow">Through the Lens</p>
       <h2>Straight from Google — visitor photos.</h2>
     </div>
-    <div class="gallery-grid">
+    <div class="gallery-grid reveal-stagger reveal">
       <a class="g-1" href="https://lh3.googleusercontent.com/place-photos/AG9NLjAJe3n-mGZY8TrgNTxkZoP5EchfHI6td2irt_e0bOqDRwIIdFhCo1hmLIkFDshbSoswRtddxeTbKeHfWA9tVbtkfyR3FPkhaKw0ucCXgso1_Y1d5tt0E9Gj8MYeOeN3FQ6udW1QPK7B28mGag=s4800-w800-h600" target="_blank" rel="noopener">
         <img src="https://lh3.googleusercontent.com/place-photos/AG9NLjAJe3n-mGZY8TrgNTxkZoP5EchfHI6td2irt_e0bOqDRwIIdFhCo1hmLIkFDshbSoswRtddxeTbKeHfWA9tVbtkfyR3FPkhaKw0ucCXgso1_Y1d5tt0E9Gj8MYeOeN3FQ6udW1QPK7B28mGag=s4800-w800-h600" alt="Blueberrys Cafe interior">
       </a>
@@ -384,7 +473,7 @@
 
 <section id="reviews">
   <div class="section-inner">
-    <div class="reviews-top">
+    <div class="reviews-top reveal">
       <div>
         <p class="eyebrow">What People Are Saying</p>
         <h2 style="margin-top:10px;">Reviews from Google Maps</h2>
@@ -398,7 +487,7 @@
       </div>
     </div>
 
-    <div class="review-cards">
+    <div class="review-cards reveal-stagger reveal">
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
         <p class="review-text">Walked in on a rainy evening and was won over instantly — old-school decor, low warm lighting, the kind of place that makes you want to stay a while.</p>
@@ -433,7 +522,7 @@
 <div class="divider"></div>
 
 <section class="visit" id="visit">
-  <div class="section-inner visit-grid">
+  <div class="section-inner visit-grid reveal">
     <div>
       <p class="eyebrow">Visit</p>
       <h2 style="margin-top:10px;">Find your table.</h2>
@@ -473,6 +562,30 @@
     s.style.opacity = 0.3 + Math.random() * 0.4;
     lightsContainer.appendChild(s);
   }
+
+  // Scroll progress bar, tinted with the cafe's lantern-gold / ember palette
+  const progressBar = document.getElementById('scrollProgress');
+  function updateProgress(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Reveal-on-scroll for sections, staggered groups, and cards
+  const revealTargets = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  revealTargets.forEach(el => observer.observe(el));
 </script>
 
 </body>
